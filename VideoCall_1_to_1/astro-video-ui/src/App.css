@@ -1,0 +1,41 @@
+:root {
+  /* ===== BRAND GRADIENTS ===== */
+  --primary-gradient: linear-gradient(135deg, #7c2d12, #ea580c);
+  --card-gradient: linear-gradient(135deg, #9a3412, #f97316);
+
+  /* ===== BASE COLORS ===== */
+  --bg-dark: #0f0f12;
+  --bg-secondary: #18181b;
+  --surface: #1f1f23;
+
+  /* ===== TEXT ===== */
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* ===== ACCENTS ===== */
+  --accent-orange: #f97316;
+  --accent-orange-light: #fb923c;
+  --accent-gold: #facc15;
+
+  /* ===== STATUS COLORS ===== */
+  --success: #22c55e;
+  --danger: #ef4444;
+  --danger-dark: #b91c1c;
+  --warning: #f59e0b;
+
+  /* ===== RECORDING ===== */
+  --recording-red: #ff2d2d;
+
+  /* ===== NETWORK BARS ===== */
+  --signal-strong: #22c55e;
+  --signal-medium: #f59e0b;
+  --signal-weak: #ef4444;
+
+  /* ===== SHADOWS ===== */
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(249, 115, 22, 0.4);
+
+  /* ===== BORDER ===== */
+  --border-color: rgba(255, 255, 255, 0.08);
+}

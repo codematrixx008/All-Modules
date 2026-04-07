@@ -1,0 +1,155 @@
+/* Overlay */
+.bn-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Modal */
+.bn-modal {
+  width: 360px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Header */
+.bn-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bn-badge {
+  background: #dc2626;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.bn-header-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Title */
+.bn-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Message */
+.bn-message {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Meta pills */
+.bn-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bn-pill {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+}
+
+.bn-pill.muted {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* Actions */
+.bn-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.bn-btn {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Primary */
+.bn-btn.primary {
+  background: #dc2626;
+  color: #fff;
+}
+
+.bn-btn.primary:hover {
+  background: #b91c1c;
+}
+
+/* Secondary */
+.bn-btn.secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.bn-btn.secondary:hover {
+  background: #e2e8f0;
+}
+/* Dropdown container */
+.bn-dropdown {
+  position: relative;
+  flex: 1;
+}
+
+/* Menu */
+.bn-dropdown-menu {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  min-width: 120px;
+  z-index: 10;
+}
+
+/* Menu items */
+.bn-dropdown-menu button {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bn-dropdown-menu button:hover {
+  background: #f1f5f9;
+}

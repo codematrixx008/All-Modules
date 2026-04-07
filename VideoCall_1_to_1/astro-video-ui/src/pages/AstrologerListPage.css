@@ -1,0 +1,245 @@
+/* ===== PAGE BACKGROUND ===== */
+
+.astro-list-container {
+  padding: 40px;
+  min-height: 100vh;
+  background: var(--primary-gradient);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft glowing background circles */
+
+.astro-list-container::before,
+.astro-list-container::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+}
+
+.astro-list-container::before {
+  top: -100px;
+  left: -100px;
+}
+
+.astro-list-container::after {
+  bottom: -100px;
+  right: -100px;
+}
+
+/* ===== HEADING ===== */
+
+.astro-heading {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== GRID ===== */
+
+.astro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== CARD ===== */
+
+.astro-card {
+  background: var(--card-gradient);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  transition: 0.4s ease;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.astro-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== IMAGE ===== */
+
+.astro-card img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid white;
+  margin-bottom: 15px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+/* ===== ONLINE DOT ===== */
+
+.image-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 18px;
+  height: 18px;
+  background: #00ff6a;
+  border-radius: 50%;
+  border: 3px solid white;
+  animation: pulseOnline 2s infinite;
+}
+
+/* ===== BUTTON ===== */
+
+.astro-card button {
+  margin-top: 18px;
+  padding: 12px 22px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #ffffff, #ffe5b4);
+  color: #e05d29;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.astro-card button:hover {
+  background: white;
+  transform: scale(1.05);
+}
+
+/* ===== ONLINE PULSE ===== */
+
+@keyframes pulseOnline {
+  0% { box-shadow: 0 0 0 0 rgba(0, 255, 106, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 255, 106, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 255, 106, 0); }
+}
+
+
+
+/* ===== CARD ===== */
+
+.astro-card {
+  backdrop-filter: blur(15px);
+  border-radius: 22px;
+  padding: 25px;
+  text-align: center;
+  transition: 0.4s ease;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.astro-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== IMAGE ===== */
+
+.image-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.astro-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+}
+
+/* ===== ONLINE DOT ===== */
+
+.online-dot {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 18px;
+  height: 18px;
+  background: #00ff6a;
+  border-radius: 50%;
+  border: 3px solid white;
+  animation: pulseOnline 2s infinite;
+}
+
+/* ===== EXPERIENCE BADGE ===== */
+
+.experience-badge {
+  position: absolute;
+  top: -8px;
+  right: -20px;
+  background: linear-gradient(135deg, #FF6A00, #FFB800);
+  color: white;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 50px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== TEXT ===== */
+
+.astro-name {
+  margin-top: 15px;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.astro-speciality {
+  font-size: 14px;
+  opacity: 0.85;
+  margin: 6px 0;
+}
+
+.astro-rating {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #fff;
+}
+
+/* ===== BUTTON ===== */
+
+.call-btn {
+  margin-top: 18px;
+  padding: 12px 25px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #FF6A00, #FFB800);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 30px rgba(255, 106, 0, 0.4);
+}
+
+.call-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 15px 40px rgba(255, 106, 0, 0.6);
+}
+
+/* ===== ONLINE ANIMATION ===== */
+
+@keyframes pulseOnline {
+  0% { box-shadow: 0 0 0 0 rgba(0, 255, 106, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 255, 106, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 255, 106, 0); }
+}

@@ -1,0 +1,242 @@
+.notification-bell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  /* border: 1px solid rgba(15, 23, 42, 0.08); */
+  border:none;
+  border-radius: 14px;
+  /* background: #ffffff; */
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  min-height: 52px;
+}
+
+.notification-bell:hover {
+  background: #f8fafc;
+  border-color: rgba(59, 130, 246, 0.2);
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.12);
+  transform: translateY(-1px);
+}
+
+.notification-bell:active {
+  transform: scale(0.98);
+}
+
+.notification-bell.active {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #93c5fd;
+  box-shadow: 0 10px 28px rgba(59, 130, 246, 0.18);
+}
+
+.notification-bell:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.25);
+  outline-offset: 2px;
+}
+
+.bell-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  flex-shrink: 0;
+}
+
+.notification-bell.active .bell-wrapper {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+}
+
+.bell-icon {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.notification-bell:hover .bell-icon {
+  transform: rotate(-10deg);
+}
+
+.notification-bell.active .bell-icon {
+  animation: bellShake 0.5s ease;
+}
+
+@keyframes bellShake {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-12deg);
+  }
+
+  50% {
+    transform: rotate(12deg);
+  }
+
+  75% {
+    transform: rotate(-8deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.bell-badge {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  min-width: 17px;
+  height: 15px;
+  padding: 0 0px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* border: 2px solid #ffffff; */
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.35);
+}
+
+.notification-indicator {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.notification-bell.active .notification-indicator {
+  color: #1d4ed8;
+}
+
+.dropdown-arrow {
+  font-size: 13px;
+  color: #64748b;
+  transition: transform 0.25s ease;
+  margin-left: 2px;
+}
+
+\n .dropdown-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+/* Tablet Responsive */
+@media (max-width: 991px) {
+  .notification-bell {
+    padding: 10px 12px;
+    gap: 8px;
+    min-height: 48px;
+  }
+
+  .bell-wrapper {
+    width: 36px;
+    height: 36px;
+  }
+
+  .bell-icon {
+    font-size: 18px;
+  }
+
+  .notification-indicator {
+    font-size: 13px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 767px) {
+  .notification-bell {
+    padding: 8px 10px;
+    border-radius: 12px;
+    min-height: 44px;
+    gap: 6px;
+  }
+
+  .bell-wrapper {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .bell-icon {
+    font-size: 17px;
+  }
+
+  .bell-badge {
+    min-width: 20px;
+    height: 20px;
+    font-size: 10px;
+    top: -5px;
+    right: -5px;
+  }
+
+  .notification-indicator {
+    display: none;
+  }
+
+  .dropdown-arrow {
+    font-size: 11px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .notification-bell {
+    padding: 7px 9px;
+    min-height: 42px;
+  }
+
+  .bell-wrapper {
+    width: 32px;
+    height: 32px;
+  }
+
+  .bell-icon {
+    font-size: 16px;
+  }
+
+  .bell-badge {
+    min-width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+}
+
+.notification-bell.bell-has-unread {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.16);
+}
+
+.notification-bell.bell-has-unread .bell-wrapper {
+  animation: unreadPulse 1.6s ease-in-out infinite;
+}
+
+.notification-bell.bell-warning {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.notification-bell.bell-critical {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+@keyframes unreadPulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

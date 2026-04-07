@@ -1,0 +1,261 @@
+.live-container {
+  height: 100vh;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* HEADER */
+.live-header {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.host-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.host-name {
+  font-weight: bold;
+}
+
+.viewer-count {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.end-btn {
+  background: red;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  color: white;
+}
+
+/* VIDEO */
+.video-wrapper {
+  height: 100%;
+  position: relative;
+}
+
+.video-main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CHAT */
+.chat-overlay {
+  position: absolute;
+  bottom: 90px;
+  left: 10px;
+  right: 10px;
+}
+
+.chat-bubble {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 8px 12px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+/* INPUT */
+.chat-input {
+  position: absolute;
+  bottom: 15px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 25px;
+  border: none;
+}
+
+.chat-input button {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: orange;
+  border: none;
+  color: white;
+}
+
+/* ❤️ REACTIONS */
+.reactions {
+  position: absolute;
+  right: 10px;
+  bottom: 120px;
+}
+
+.heart {
+  display: block;
+  animation: floatUp 3s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-200px);
+    opacity: 0;
+  }
+}
+
+/* 🎁 GIFT */
+.gift-box {
+  position: absolute;
+  right: 10px;
+  bottom: 200px;
+  font-size: 28px;
+}
+
+/* ERROR */
+.error-box {
+  position: absolute;
+  bottom: 120px;
+  left: 10px;
+  right: 10px;
+  background: red;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .chat-bubble {
+    font-size: 12px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* 📲 TABLET */
+@media (max-width: 1024px) {
+  .chat-overlay {
+    bottom: 80px;
+  }
+}
+
+/* HEADER ACTIONS */
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mute-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  padding: 8px 10px;
+  border-radius: 50%;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+/* END BUTTON */
+.end-btn {
+  background: linear-gradient(45deg, #ff4d4d, #ff0000);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+}
+
+/* CHAT IMPROVED */
+.chat-bubble {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+}
+
+/* TYPING */
+.typing-indicator {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 5px;
+}
+
+/* GIFT MODAL */
+.gift-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gift-content {
+  background: #111;
+  padding: 20px;
+  border-radius: 20px;
+  width: 80%;
+  max-width: 300px;
+  text-align: center;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.gift-item {
+  font-size: 24px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #222;
+  border: none;
+}
+
+/* HEART UPGRADE */
+.heart {
+  position: absolute;
+  bottom: 0;
+  animation: floatUp 3s ease-in infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-250px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ASTRO THEME BACKGROUND */
+.live-container {
+  background: radial-gradient(circle at top, #1a0033, #000);
+}

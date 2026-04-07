@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Astro Raj",
+    "experience": "10 Years",
+    "speciality": "Love & Marriage",
+    "image": "https://i.pravatar.cc/300?img=11"
+  },
+  {
+    "id": 2,
+    "name": "Astro Meera",
+    "experience": "8 Years",
+    "speciality": "Career & Finance",
+    "image": "https://i.pravatar.cc/300?img=12"
+  },
+  {
+    "id": 3,
+    "name": "Astro Dev",
+    "experience": "12 Years",
+    "speciality": "Health & Remedies",
+    "image": "https://i.pravatar.cc/300?img=13"
+  }
+]

@@ -1,0 +1,6 @@
+@VCalApi_HostAddress = http://localhost:5105
+
+GET {{VCalApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
