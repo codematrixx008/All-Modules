@@ -15,8 +15,9 @@ export function getConsumerProfile(): ConsumerProfile | null {
 }
 
 export function saveConsumerProfile(name: string) {
+  const existing = getConsumerProfile();
   const profile: ConsumerProfile = {
-    id: 1,
+    id: existing?.id ?? Date.now(),
     name
   };
 

@@ -22,6 +22,11 @@ export default function AstrologerListPage() {
     [availability]
   );
 
+  const visibleAstrologers = useMemo(
+    () => astrologers.filter((item) => availability[item.id]?.isOnline),
+    [availability]
+  );
+
   useEffect(() => {
     const loadAvailability = async () => {
       try {
@@ -102,7 +107,7 @@ export default function AstrologerListPage() {
       </div>
 
       <div className="astro-grid">
-        {astrologers.map((a) => (
+        {visibleAstrologers.map((a) => (
           <AstrologerCard
             key={a.id}
             {...a}

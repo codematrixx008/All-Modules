@@ -835,6 +835,11 @@ export default function VideoCallPage() {
                   ? `${astrologerName} dashboard is not online yet.`
                   : `${astrologerName} will see the call request automatically.`}
               </p>
+              {session?.astrologerBusy && (
+                <button className="btn-call" onClick={() => navigate("/")}>
+                  Go Back
+                </button>
+              )}
               {permissionError && <p>{permissionError}</p>}
               {cameraWarning && <p>{cameraWarning}</p>}
             </>
