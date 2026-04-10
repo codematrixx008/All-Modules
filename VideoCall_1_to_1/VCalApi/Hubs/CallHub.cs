@@ -1,20 +1,97 @@
-﻿using Microsoft.AspNetCore.SignalR;
+using Microsoft.AspNetCore.SignalR;
 using System.Collections.Concurrent;
 
 namespace VCalApi.Hubs;
 
 public class CallHub : Hub
 {
-    // roomId -> set of connectionIds
     private static readonly ConcurrentDictionary<string, HashSet<string>> Rooms = new();
-
-    // connectionId -> role
     private static readonly ConcurrentDictionary<string, string> Roles = new();
-
-    // astrologer busy state
     private static readonly ConcurrentDictionary<string, bool> AstrologerBusy = new();
+    private static readonly ConcurrentDictionary<int, HashSet<string>> AstrologerConnections = new();
+    private static readonly ConcurrentDictionary<string, int> ConnectionAstrologers = new();
+    private static readonly ConcurrentDictionary<int, HashSet<string>> ConsumerConnections = new();
+    private static readonly ConcurrentDictionary<string, int> ConnectionConsumers = new();
+    private static readonly ConcurrentDictionary<string, string> PendingAcceptedCalls = new();
 
-    /* ================= JOIN ROOM ================= */
+    public static IReadOnlyList<string> GetAstrologerConnectionIds(int astrologerId)
+    {
+        if (!AstrologerConnections.TryGetValue(astrologerId, out var users))
+        {
+            return Array.Empty<string>();
+        }
+
+        lock (users)
+        {
+            return users.ToList();
+        }
+    }
+
+    public static bool IsAstrologerOnline(int astrologerId) =>
+        GetAstrologerConnectionIds(astrologerId).Count > 0;
+
+    public static IReadOnlyList<string> GetConsumerConnectionIds(int consumerId)
+    {
+        if (!ConsumerConnections.TryGetValue(consumerId, out var users))
+        {
+            return Array.Empty<string>();
+        }
+
+        lock (users)
+        {
+            return users.ToList();
+        }
+    }
+
+    public static bool IsAstrologerBusy(int astrologerId)
+    {
+        var connections = GetAstrologerConnectionIds(astrologerId);
+        if (connections.Count == 0)
+        {
+            return false;
+        }
+
+        foreach (var connectionId in connections)
+        {
+            if (AstrologerBusy.TryGetValue(connectionId, out var busy) && busy)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public async Task RegisterAstrologer(int astrologerId)
+    {
+        var users = AstrologerConnections.GetOrAdd(astrologerId, _ => new HashSet<string>());
+
+        lock (users)
+        {
+            users.Add(Context.ConnectionId);
+        }
+
+        Roles[Context.ConnectionId] = "astrologer";
+        ConnectionAstrologers[Context.ConnectionId] = astrologerId;
+        AstrologerBusy[Context.ConnectionId] = false;
+
+        await Clients.Caller.SendAsync("AstrologerRegistered", astrologerId);
+    }
+
+    public async Task RegisterConsumer(int consumerId)
+    {
+        var users = ConsumerConnections.GetOrAdd(consumerId, _ => new HashSet<string>());
+
+        lock (users)
+        {
+            users.Add(Context.ConnectionId);
+        }
+
+        Roles[Context.ConnectionId] = "consumer";
+        ConnectionConsumers[Context.ConnectionId] = consumerId;
+
+        await Clients.Caller.SendAsync("ConsumerRegistered", consumerId);
+    }
 
     public async Task JoinRoom(string roomId, string role)
     {
@@ -34,55 +111,45 @@ public class CallHub : Hub
             AstrologerBusy[Context.ConnectionId] = false;
         }
 
-        Console.WriteLine($"{role} joined {roomId} ({Context.ConnectionId})");
+        if (role == "consumer" && PendingAcceptedCalls.TryRemove(roomId, out var astrologerConnectionId))
+        {
+            await Clients.Client(Context.ConnectionId)
+                .SendAsync("CallAccepted", astrologerConnectionId);
+        }
     }
 
-    /* ================= INITIATE CALL ================= */
-
-    public async Task InitiateCall(string roomId)
+    public async Task AcceptCall(string roomId)
     {
         if (!Rooms.TryGetValue(roomId, out var users))
+        {
             return;
+        }
 
-        string? availableAstrologer = null;
+        string? consumerConnectionId = null;
 
         lock (users)
         {
             foreach (var connId in users)
             {
-                if (Roles.TryGetValue(connId, out var role)
-                    && role == "astrologer"
-                    && AstrologerBusy.TryGetValue(connId, out var busy)
-                    && !busy)
+                if (Roles.TryGetValue(connId, out var role) && role == "consumer")
                 {
-                    availableAstrologer = connId;
+                    consumerConnectionId = connId;
                     break;
                 }
             }
         }
 
-        if (availableAstrologer != null)
+        if (consumerConnectionId is null)
         {
-            AstrologerBusy[availableAstrologer] = true;
-
-            await Clients.Client(availableAstrologer)
-    .SendAsync("IncomingCall", Context.ConnectionId, roomId);
+            PendingAcceptedCalls[roomId] = Context.ConnectionId;
+            return;
         }
-        else
-        {
-            await Clients.Caller.SendAsync("AstrologerBusy");
-        }
-    }
 
-    /* ================= ACCEPT CALL ================= */
+        AstrologerBusy[Context.ConnectionId] = true;
 
-    public async Task AcceptCall(string callerConnectionId)
-    {
-        await Clients.Client(callerConnectionId)
+        await Clients.Client(consumerConnectionId)
             .SendAsync("CallAccepted", Context.ConnectionId);
     }
-
-    /* ================= WEBRTC SIGNALING ================= */
 
     public async Task SendOffer(object offer, string target)
     {
@@ -106,7 +173,57 @@ public class CallHub : Hub
             .SendAsync("ReceiveIceCandidate", candidate);
     }
 
-    /* ================= END CALL ================= */
+    public async Task AstrologerReady(string roomId)
+    {
+        if (!Rooms.TryGetValue(roomId, out var users))
+        {
+            return;
+        }
+
+        string? consumerConnectionId = null;
+
+        lock (users)
+        {
+            foreach (var connId in users)
+            {
+                if (Roles.TryGetValue(connId, out var role) && role == "consumer")
+                {
+                    consumerConnectionId = connId;
+                    break;
+                }
+            }
+        }
+
+        if (consumerConnectionId is null)
+        {
+            return;
+        }
+
+        await Clients.Client(consumerConnectionId)
+            .SendAsync("AstrologerReady", Context.ConnectionId);
+    }
+
+    public async Task SendParticipantState(string roomId, string kind, bool isEnabled)
+    {
+        await Clients.OthersInGroup(roomId)
+            .SendAsync("ReceiveParticipantState", new
+            {
+                kind,
+                isEnabled,
+                from = Context.ConnectionId
+            });
+    }
+
+    public async Task SendChatMessage(string roomId, string senderName, string message)
+    {
+        await Clients.Group(roomId)
+            .SendAsync("ReceiveChatMessage", new
+            {
+                senderName,
+                message,
+                sentAt = DateTime.UtcNow
+            });
+    }
 
     public async Task EndCall(string roomId)
     {
@@ -116,8 +233,7 @@ public class CallHub : Hub
             {
                 foreach (var connId in users)
                 {
-                    if (Roles.TryGetValue(connId, out var role)
-                        && role == "astrologer")
+                    if (Roles.TryGetValue(connId, out var role) && role == "astrologer")
                     {
                         AstrologerBusy[connId] = false;
                     }
@@ -128,12 +244,28 @@ public class CallHub : Hub
         await Clients.Group(roomId).SendAsync("CallEnded");
     }
 
-    /* ================= DISCONNECT CLEANUP ================= */
-
     public override async Task OnDisconnectedAsync(Exception? exception)
     {
         Roles.TryRemove(Context.ConnectionId, out _);
         AstrologerBusy.TryRemove(Context.ConnectionId, out _);
+
+        if (ConnectionAstrologers.TryRemove(Context.ConnectionId, out var astrologerId)
+            && AstrologerConnections.TryGetValue(astrologerId, out var astrologerUsers))
+        {
+            lock (astrologerUsers)
+            {
+                astrologerUsers.Remove(Context.ConnectionId);
+            }
+        }
+
+        if (ConnectionConsumers.TryRemove(Context.ConnectionId, out var consumerId)
+            && ConsumerConnections.TryGetValue(consumerId, out var consumerUsers))
+        {
+            lock (consumerUsers)
+            {
+                consumerUsers.Remove(Context.ConnectionId);
+            }
+        }
 
         foreach (var room in Rooms)
         {

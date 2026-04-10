@@ -1,4 +1,6 @@
 import { useNavigate } from "react-router-dom";
+import { createSession } from "../lib/callApi";
+import { getConsumerProfile } from "../lib/consumerProfile";
 
 type Props = {
   id: number;
@@ -7,6 +9,7 @@ type Props = {
   speciality: string;
   image: string;
   isOnline?: boolean;
+  isBusy?: boolean;
 };
 
 export default function AstrologerCard({
@@ -15,42 +18,35 @@ export default function AstrologerCard({
   experience,
   speciality,
   image,
-  isOnline = false
+  isOnline = false,
+  isBusy = false
 }: Props) {
   const navigate = useNavigate();
 
   const handleCall = async () => {
+    const consumer = getConsumerProfile();
+
+    if (!consumer) {
+      alert("Please create your consumer profile first");
+      return;
+    }
+
     try {
-      const response = await fetch(
-        "https://localhost:7028/api/call/create-session",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            astrologerId: id,
-            consumerId: 1,
-            astrologerName: name,
-            consumerName: "Rohit Mehra"
-          })
-        }
-      );
-
-      if (!response.ok) {
-        const txt = await response.text();
-        alert(txt);
-        return;
-      }
-
-      const data = await response.json();
+      const data = await createSession({
+        astrologerId: id,
+        consumerId: consumer.id,
+        astrologerName: name,
+        consumerName: consumer.name
+      });
 
       navigate(
         `/videocall?role=consumer&room=${data.roomId}&session=${data.id}&astroName=${encodeURIComponent(
-          name
-        )}&consumerName=Rohit%20Mehra`
+          data.astrologerName
+        )}&consumerName=${encodeURIComponent(data.consumerName)}`
       );
     } catch (err) {
       console.error(err);
-      alert("Call failed");
+      alert(err instanceof Error ? err.message : "Call failed");
     }
   };
 
@@ -66,11 +62,11 @@ export default function AstrologerCard({
       <p className="astro-speciality">{speciality}</p>
 
       <div className="astro-rating">
-        ⭐ ⭐ ⭐ ⭐ ⭐ <span>(4.9)</span>
+        {"⭐ ⭐ ⭐ ⭐ ⭐"} <span>(4.9)</span>
       </div>
 
       <button className="call-btn" onClick={handleCall}>
-        📞 Call Now
+        {isBusy ? "Request Call" : "Call Now"}
       </button>
     </div>
   );

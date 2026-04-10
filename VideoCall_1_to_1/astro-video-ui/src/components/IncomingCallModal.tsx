@@ -5,12 +5,16 @@ type Props = {
   visible: boolean;
   onAccept: () => void;
   onReject: () => void;
+  title?: string;
+  subtitle?: string;
 };
 
 export default function IncomingCallModal({
   visible,
   onAccept,
-  onReject
+  onReject,
+  title = "Incoming Call",
+  subtitle = "Someone is calling you..."
 }: Props) {
   if (!visible) return null;
 
@@ -21,8 +25,8 @@ export default function IncomingCallModal({
           <span style={{ fontSize: 32 }}>📞</span>
         </div>
 
-        <h2 style={title}>Incoming Call</h2>
-        <p style={subtitle}>Someone is calling you...</p>
+        <h2 style={titleStyle}>{title}</h2>
+        <p style={subtitleStyle}>{subtitle}</p>
 
         <div style={buttonRow}>
           <button style={acceptBtn} onClick={onAccept}>
@@ -61,13 +65,13 @@ const card: React.CSSProperties = {
   boxShadow: "0 20px 60px rgba(0,0,0,0.3)"
 };
 
-const title: React.CSSProperties = {
+const titleStyle: React.CSSProperties = {
   marginTop: 20,
   marginBottom: 8,
   fontWeight: 600
 };
 
-const subtitle: React.CSSProperties = {
+const subtitleStyle: React.CSSProperties = {
   opacity: 0.85,
   fontSize: 14
 };
